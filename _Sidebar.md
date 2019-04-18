@@ -7,7 +7,7 @@ Table of Contents
      * [Parameter Sweeps / Optimization](https://github.com/aplbrain/saber/wiki/Parameter-sweeps-and-optimization)
      * [S3 Storage Conventions](https://github.com/aplbrain/saber/wiki/S3-Storage-Conventions)
      * [Writing your own workflows](https://github.com/aplbrain/saber/wiki/Writing-your-own-workflows)
-     * [GPU support](https://github.com/aplbrain/saber/wiki/AWS-GPU-Instances)
+     * [GPU support](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
 * [FAQs](https://github.com/aplbrain/saber/wiki/FAQ)
 * Examples:
      * [Xbrain](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain)
