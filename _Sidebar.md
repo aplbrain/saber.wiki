@@ -12,4 +12,4 @@ Table of Contents
 * Examples:
      * [Xbrain](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain)
      * [Image to graphs](https://github.com/aplbrain/saber/wiki/Example-workflow:-I2G)
-     * [Xbain 2D optimization](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain2D)
+     * [Xbain 2D optimization](https://github.com/aplbrain/saber/wiki/Example-Workflow:-Optimization)
