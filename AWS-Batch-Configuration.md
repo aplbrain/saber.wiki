@@ -7,7 +7,7 @@ Before stepping through these instructions you must have an AWS account with adm
 1. Download the file located at [https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json)
 2. On your AWS Console open the [Cloudformation Service](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filter=active)
 3. Click on `Create Stack`
-4. On the _Choose Template_ screen select `Upload a template to Amazon S3` option and upload the [saberConduitAirflow.json](https://github.com/aplbrain/saber-private/blob/conduit_saber/conduit/conduit_docker/config/saberConduitAirflow.json) file, then click `Next`.
+4. On the _Choose Template_ screen select `Upload a template to Amazon S3` option and upload the [saberConduitAirflow.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json) file, then click `Next`.
 5. On _Specify Details_ fill in the form with your desired Stack name, subnet ID and VPC ID then click `Next`.
    - To obtain your VPC ID travel to the [VPC Dashboard](https://console.aws.amazon.com/vpc/home?region=us-east-1#vpcs:sort=VpcId) and copy the VPC ID of your desired VPC (may be default) 
    - To choose a subnet ID travel to the [Subnets section](https://console.aws.amazon.com/vpc/home?region=us-east-1#subnets:sort=State) and copy the id of a subnet that belongs to the VPC ID you specified.
@@ -18,16 +18,15 @@ Before stepping through these instructions you must have an AWS account with adm
 This will build all the resources necessary to run conduit airflow with the AWS Batch Backend with a general queue service name.
 
 ### AWS Batch specific queues. 
-We recommend, as instructed above, to use the template file found [here](https://github.com/aplbrain/saber-private/blob/master/conduit/config/saberAirflowGeneral.json)
+We recommend, as instructed above, to use the template file found [here](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json)
 This template will create two batch job-queues along with two separate compute environments. 
-- The [saber-job-queue](https://github.com/aplbrain/saber-private/blob/27a1c70b17284714d755f7c36f0cea9da3f36ae2/conduit/config/saberAirflowGeneral.json#L177) should be used for less intensive processes as it will use a general saber compute environment that makes use of the optimal instance for a specific job. 
-- The [saber-gpu-job-queue](https://github.com/aplbrain/saber-private/blob/27a1c70b17284714d755f7c36f0cea9da3f36ae2/conduit/config/saberAirflowGeneral.json#L161) makes use of gpu enabled Ec2 instances on AWS and thus should be used cautiously to avoid high costs. 
+- The [saber-gen-queue](https://github.com/aplbrain/saber/blob/01bfcb54200996c65d558ee1bb48f2ff1db9e051/conduit/config/saberAirflowGeneral.json#L196) should be used for less intensive processes as it will use a general saber compute environment that makes use of the optimal instance for a specific job. 
+- The [saber-gpu-job-queue](https://github.com/aplbrain/saber/blob/01bfcb54200996c65d558ee1bb48f2ff1db9e051/conduit/config/saberAirflowGeneral.json#L180) makes use of gpu enabled Ec2 instances on AWS and thus should be used cautiously to avoid high costs. 
 You can read more about instance types [here](https://aws.amazon.com/ec2/instance-types/).
 
 You will be able to choose which queue to send jobs to through your workflow.cwl and job.yml's as described here:
-[Writing your own workflows](https://github.com/aplbrain/saber-private/wiki/Writing-your-own-workflows). Note that AWS only charges you for what you use, so simply having a job-queue or compute environment idle, does not have any extra costs.
+[Writing your own workflows](https://github.com/aplbrain/saber/wiki/Writing-your-own-workflows). Note that AWS only charges you for what you use, so simply having a job-queue or compute environment idle, does not have any extra costs.
 
-We have also included an xbrain specific template file [here](https://github.com/aplbrain/saber-private/blob/master/conduit/config/saberAirflowXbrain.json)
 To add more queues and monitor jobs you can go to the [Batch Dashboard](https://console.aws.amazon.com/batch/home?region=us-east-1#/dashboard)
 
 ### IAM User (Not Admin)
