@@ -1,5 +1,5 @@
 Below are a set of instructions to quickly set up a AWS Batch to work with saber's conduit tool. 
->You must have already cloned the saber repository to follow the steps described here. [see here].(https://github.com/aplbrain/saber/wiki/Setting-up)
+>You must have already cloned the saber repository to follow the steps described here. [see here].(https://github.com/aplbrain/saber/wiki/Local-Setup)
 
 ## AWS Batch general configuration. 
 Before stepping through these instructions you must have an AWS account with administrative privileges. If you are not the admin of your AWS account, please see [here](#Iam-User-Not-Admin) the resource you need permissions to perform the tasks here.  
