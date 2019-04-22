@@ -8,11 +8,11 @@ Optionally, for testing purposes and probably because you need it anyway:
 
 Now, all you need to do is download/clone this repo, 
 
-```git clone https://github.com/aplbrain/saber-private.git```
+```git clone https://github.com/aplbrain/saber.git```
 
 navigate inside
 
-```cd saber-private```
+```cd saber```
 
 and spin up all the containers
 
