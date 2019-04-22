@@ -4,7 +4,7 @@ Below are a set of instructions to quickly set up a AWS Batch to work with saber
 ## AWS Batch general configuration. 
 Before stepping through these instructions you must have an AWS account with administrative privileges. If you are not the admin of your AWS account, please see [here](#Iam-User-Not-Admin) the resource you need permissions to perform the tasks here.  
 
-1. Download the file located at [saber-private/conduit/conduit_docker/config/saberAirflowGeneral.json](https://github.com/aplbrain/saber-private/blob/master/conduit/config/saberAirflowGeneral.json)
+1. Download the file located at [https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json)
 2. On your AWS Console open the [Cloudformation Service](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filter=active)
 3. Click on `Create Stack`
 4. On the _Choose Template_ screen select `Upload a template to Amazon S3` option and upload the [saberConduitAirflow.json](https://github.com/aplbrain/saber-private/blob/conduit_saber/conduit/conduit_docker/config/saberConduitAirflow.json) file, then click `Next`.
