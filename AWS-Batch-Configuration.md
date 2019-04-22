@@ -4,10 +4,10 @@ Below are a set of instructions to quickly set up a AWS Batch to work with saber
 ## AWS Batch general configuration. 
 Before stepping through these instructions you must have an AWS account with administrative privileges. If you are not the admin of your AWS account, please see [here](#Iam-User-Not-Admin) the resource you need permissions to perform the tasks here.  
 
-1. Download the file located at [https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json)
+1. Download the file [saberAirflowGeneral.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json)
 2. On your AWS Console open the [Cloudformation Service](https://console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filter=active)
 3. Click on `Create Stack`
-4. On the _Choose Template_ screen select `Upload a template to Amazon S3` option and upload the [saberConduitAirflow.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json) file, then click `Next`.
+4. On the _Choose Template_ screen select `Upload a template to Amazon S3` option and upload the [saberAirflowGeneral.json](https://github.com/aplbrain/saber/blob/master/conduit/config/saberAirflowGeneral.json) file, then click `Next`.
 5. On _Specify Details_ fill in the form with your desired Stack name, subnet ID and VPC ID then click `Next`.
    - To obtain your VPC ID travel to the [VPC Dashboard](https://console.aws.amazon.com/vpc/home?region=us-east-1#vpcs:sort=VpcId) and copy the VPC ID of your desired VPC (may be default) 
    - To choose a subnet ID travel to the [Subnets section](https://console.aws.amazon.com/vpc/home?region=us-east-1#subnets:sort=State) and copy the id of a subnet that belongs to the VPC ID you specified.
