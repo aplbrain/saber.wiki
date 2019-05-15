@@ -37,11 +37,11 @@ To run the container:
 
 To download example Electron Microscopy data (use public access token above):
 
-``boss_access.py pull -t <Public_Access_Token> --coll Kasthuri --exp em --chan images --coord KasthuriFrame --dtype uint8 --itype image --res 1 --xmin 5990 --xmax 7824 --ymin 6059 --ymax 7892 --zmin 610 --zmax 620 --padding 0 -o /data/em_images.npy``
+``boss_access.py pull -t <Public_Access_Token> --host api.bossdb.org --coll Kasthuri --exp em --chan images --coord KasthuriFrame --dtype uint8 --itype image --res 1 --xmin 5990 --xmax 7824 --ymin 6059 --ymax 7892 --zmin 610 --zmax 620 --padding 0 -o /data/em_images.npy``
 
 To download example X-ray microtomography data (use public access token above):
 
-``boss_access.py pull -t <Public_Access_Token> --coll XBrainGTech5 --exp Proj4 --chan rodrilm2 --coord XBrain_ingest_coord2 --dtype uint8 --itype image --res 0 --xmin 1100 --xmax 1400 --ymin 1000 --ymax 1300 --zmin 300 --zmax 600 --padding 0 -o /data/xray_data.npy``
+``boss_access.py pull -t <Public_Access_Token> --host api.bossdb.org --coll XBrainGTech5 --exp Proj4 --chan rodrilm2 --coord XBrain_ingest_coord2 --dtype uint8 --itype image --res 0 --xmin 1100 --xmax 1400 --ymin 1000 --ymax 1300 --zmin 300 --zmax 600 --padding 0 -o /data/xray_data.npy``
 
 # Example data for 2-D Cell Detection from Allen Institute Reference Atlas data:
 We also provide an example workflow for detection of cell bodies from 2-D Brain Atlas data collected at the Allen Brain Institute (Lein, E.S. et al. (2007) Genome-wide atlas of gene expression in the adult mouse brain, Nature 445: 168-176. doi: 10.1038/nature05453.)
