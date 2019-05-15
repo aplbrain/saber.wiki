@@ -33,7 +33,7 @@ To build the container:
 ``docker build -t boss-access .``
 
 To run the container:
-``docker run -it -v ./data:/data/ boss-access /bin/bash ``
+``docker run -it -v $(pwd)/data:/data/ boss-access /bin/bash ``
 
 To download example Electron Microscopy data (use public access token above):
 
