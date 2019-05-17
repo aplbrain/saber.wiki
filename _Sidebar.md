@@ -4,7 +4,8 @@ Table of Contents
 * Conduit:
      * [AWS Batch Configuration](https://github.com/aplbrain/saber/wiki/AWS-Batch-Configuration)
      * [Running a Job](https://github.com/aplbrain/saber/wiki/Running-a-Job)
-     * [Parameter Sweeps / Optimization](https://github.com/aplbrain/saber/wiki/Parameter-sweeps-and-optimization)
+     * [Parameter Sweeps](https://github.com/aplbrain/saber/wiki/Parameter-sweeps)
+     * [Optimization]
      * [S3 Storage Conventions](https://github.com/aplbrain/saber/wiki/S3-Storage-Conventions)
      * [Writing your own workflows](https://github.com/aplbrain/saber/wiki/Writing-your-own-workflows)
      * [GPU support](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
