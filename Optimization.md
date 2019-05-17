@@ -34,10 +34,12 @@ returning the score `0.005116627377897277`. Notice that `{}` functions as a wild
 
 The command format for optimization is 
 
-```conduit optimize [-h] [--output OUTPUT]
+```
+conduit optimize [-h] [--output OUTPUT]
                         [--sampling-strategy SAMPLING_STRATEGY]
                         [--max-iterations MAX_ITERATIONS]
-                        cwl job parameterize```
+                        cwl job parameterize
+```
 
 This uses the same parameterize file as the parameter sweeps. The difference here is the sampling strategy. Currently we only have a random sampling strategy, and leave it up to the user to design their own.
 
