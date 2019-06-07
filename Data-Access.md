@@ -9,7 +9,7 @@ General:
 Details:
 - Username: public-access
 - Password: publicBO55db
-- Public_Access_Token: 30ff4b617f77e5f1e0588790cf33583457bef2ec
+- Public_Access_Token: b86885a943bcf9a8af7af76a4805448f409f2b3d
 
 Electron Microscopy Dataset:
 - Coll: Kasthuri
