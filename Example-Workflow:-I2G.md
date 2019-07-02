@@ -22,7 +22,7 @@ For this example, three containers need to be built --  i2gdetect, i2gseg and bo
 
     ```sh
     cd ../../boss_access
-    docker build -t aplbrain/boss-access
+    docker build -t aplbrain/boss-access .
 
 Now that the tool containers are built, you can move onto the next step. 
 
