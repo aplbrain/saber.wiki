@@ -7,7 +7,7 @@ If you have ran the xbrain example, this step isn't necessary.
 1. Build the xbrain container
 
     ```sh
-    cd saber_private/saber/xbrain/
+    cd saber/saber/xbrain/
     docker build -t aplbrain/xbrain .
     ```
 
