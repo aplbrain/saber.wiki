@@ -8,7 +8,7 @@ For this example, three containers need to be built --  i2gdetect, i2gseg and bo
 1. Navigate to the i2gdetect dockerfile location and build it 
 
     ```sh
-    cd saber_private/i2g/detection/
+    cd saber/i2g/detection/
     docker build -t aplbrain/i2gdetect .
     ```
 
@@ -36,7 +36,7 @@ Parameters for the job can be found in `saber/i2g/examples/I2G_Demo/jobPublic.ym
 1. Open a bash shell in the cwl_parser container (you can find the name on your system, after running docker-compose up, using docker container list, looking for the image with the name CWL_parser) 
 
     ```
-    docker exec -it conduit_docker_cwl_parser_1 /bin/bash
+    docker exec -it saber_cwl_parser_1 /bin/bash
     ```
 2. Navigate to the i2g example folder and build the SABER containers. 
     ```sh
