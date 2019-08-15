@@ -239,7 +239,7 @@ Other features of CWL are not supported, but may work.
 
 Using Airflow, jobs can be executed in the cloud via AWS Batch, or using local resources. Local execution is useful for small jobs, and currently necessary for jobs requiring GPU support. 
 
-To execute locally, be sure to inclue the local hint in your workflow: 
+To execute locally, be sure to include the local hint in your workflow: 
 
 ```        
       hints:
@@ -247,7 +247,14 @@ To execute locally, be sure to inclue the local hint in your workflow:
                 local: True
 ```
 
-Also be sure, after starting Airflow, to add a local execution pool. In airflow, got to Admin->Pools and add a pool called 'Local'. 
+Also be sure, after starting Airflow, to add a local execution pool. In airflow, got to Admin->Pools and add a pool called 'Local'.
+
+If you'd like to run a workflow without using S3 as an intermediate storage service, add the following line to the CWL workflow under the class definition:
+
+```
+doc: local
+```
+This version of local execution requires all tool images to be built before running. 
 
 ## Testing Your CWL workflows
 
