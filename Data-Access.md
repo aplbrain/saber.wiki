@@ -9,7 +9,8 @@ General:
 Details:
 - Username: public-access
 - Password: publicBO55db
-- Public_Access_Token: b86885a943bcf9a8af7af76a4805448f409f2b3d
+- Public_Access_Token: 6edf6eacfe4b5a36b7184ad477db1fd7876e7982
+If the public access token has changed, please log into api.bossdb.org using the above credentials and go to public-acces->api_token to find the current token. 
 
 Electron Microscopy Dataset:
 - Coll: Kasthuri
