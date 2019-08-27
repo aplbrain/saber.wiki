@@ -1,0 +1,44 @@
+TODO: Tutorial on how to add new optimization algorithms 
+
+This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. 
+
+## Building tool containers
+
+If you have ran the xbrain unets example, this step isn't necessary.
+
+1. Build the xbrain unets training container. 
+
+    ```sh
+    cd saber/saber/xbrain/unets
+    docker build -t aplbrain/xbrain:unets .
+    ```
+## Setting workflow and optimization parameters. 
+
+CWL, job, and parameters files can be found in `saber/xbrain/jobs/unet_train_job/`. There is two sets of files: one that uses SGD (stochastic gradient descent) and another one that uses the ADAM optimizer for training. In this example, we will use the SGD files. 
+
+1. Enter your BOSS token in the `xbrain_unets_ex_job_sgd.yml` with access to the appropriate channels. 
+https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html
+2. Since unets training is GPU enabled, we will running a local workflow with intermediate storage to S3. S3 access requires an AWS credentials file with the appropriate permissions. 
+3. `params_sgd.yml` is configured to optimize only the number of epochs from a small to reduce time per run. Verify that the correct parameters and bounds are set for the run.
+
+
+## Compiling and launching the workflow
+This step is like the other workflows, but it doesn't require you to run the workflow through the web interface.
+
+1. Open a bash shell in the cwl_parser container
+    ```
+    docker exec -it conduit_docker_cwl_parser_1 /bin/bash
+    ```
+2. Navigate to the xbrain example2d folder and run the conduit build command.
+    
+    ```
+    cd saber/xbrain/jobs/unet_train_job
+    conduit build xbrain_unets_train_sgd.cwl xbrain_unets_ex_job_sgd.yml
+    ```
+3. Now start the optimization with conduit optimize
+   ```
+   conduit optimize xbrain_unets_train_sgd.cwl xbrain_unets_ex_job_sgd.yml params_sgd.yml --output optiout.csv --max-iterations 10 --sampling-strategy random
+   ```
+   This will run a workflow, collect the F1 scores of the xbrain pipeline on the image, and then resample the parameters set the in the params.yml file and run another workflow. Finally, it will save the results of all the runs, along with their parameters, to `optiout.csv`
+   
+   The optimization method used by default is random, but can be expanded by the user.
