@@ -15,8 +15,8 @@ If you have ran the xbrain unets example, this step isn't necessary.
 CWL, job, and parameters files can be found in `saber/xbrain/jobs/unet_train_job/`. There is two sets of files: one that uses SGD (stochastic gradient descent) and another one that uses the ADAM optimizer for training. In this example, we will use the SGD files. 
 
 1. Enter your BOSS token in the `xbrain_unets_ex_job_sgd.yml` with access to the appropriate channels. 
-2. Since unets training is GPU enabled, we will running a local workflow with intermediate storage to S3. S3 access requires an AWS credentials file with the appropriate permissions. Instructions for setting up AWS can be found [here](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html). 
-
+2. Since unets training is GPU enabled, we will be running a local workflow with intermediate storage to the local file system. More information about storage and local execution can be found on the [local storage wiki](https://github.com/aplbrain/saber/wiki/S3-and-Local-Storage-Conventions). 
+For larger optimization tasks, `xbrain_unets_train_sgd.cwl` can be configured to use Amazon S3. S3 access requires an AWS credentials file with the appropriate permissions. Instructions for setting up AWS can be found [here](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html). 
 3. `params_sgd.yml` is configured to optimize only the number of epochs from a small to reduce time per run. Verify that the correct parameters and bounds are set for the run.
 
 
@@ -43,6 +43,23 @@ This step is like the other workflows, but it doesn't require you to run the wor
 
 ## Adding new sampling strategies
 
-Currently, we only have random sampling in our optimization framework. Sampling strategies can be added by inheriting from the abstract class `Sampler` defined in `conduit/utils/parameterize.py`. The sampler should have a method for updating the parameters for the next run and a sampling generator. 
+Currently, we only have random sampling in our optimization framework. Sampling strategies can be added by writing a class that inherits from the abstract class `Sampler` defined in `conduit/utils/parameterize.py`. The sampler should have a method for updating the parameters for the next run and a sampling generator. 
 
-A sampler can either create its own parameterization grid (iterable list containing the parameter space) or use the existing parameterize function that exists within `parameterize.py` 
+A sampler can either create its own parameterization grid (iterable list containing the parameter space) or use the existing parameterize function that exists within `parameterize.py`.
+
+Once the sampler is defined in `parameterize.py`, the user must add it as a recognized flag in the file `conduit/conduit`. 
+
+1. Find the `optimize` api call defined in `conduit/conduit`. 
+2. Below the lines:
+```
+if args.sampling_strategy == 'random':
+    sampler = RandomSampler(pm, job, args.max_iterations)
+```
+
+Add an elif statement that initializes the custom sampler class. For example:
+
+```
+elif args.sampling_strategy == 'my_sampler':
+   sampler = MySampler(pm, job, args.max_iterations)
+```
+Any additional parameters needed for the samplers would also need to be added in the `optimize_parser` arguments in `conduit/conduit`. 
