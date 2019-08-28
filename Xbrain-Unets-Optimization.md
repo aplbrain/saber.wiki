@@ -1,5 +1,23 @@
  This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. 
 
+## Workflow description
+This simple workflow trains a u-net classifier for segmenting X-brain data. Details on u-nets can be found here: https://arxiv.org/abs/1505.04597, and have been extensively used for classification. In this case, the network is trained to match ground truth annotations, and an f1-score is produced. This workflow searches over the available hyperparameters for this tool to find the best training accuracy.
+
+# Available Hyperparameters
+n_epochs: integer number of epochs for training
+mb_size: size of minibatches during training
+n_mb_per_epoch: number of minibatches per epoch
+tile_size: must be a multiple of 16, is the size of the tiles fed into the first layer of network (and determines network size)
+
+If using SGD
+learning_rate: learning rate for gradient descent
+decay: decay param for gradient descent
+momentum: momentum param for gradient descent
+
+If using ADAM
+learning_rate: learning rate for ADAM
+beta1, beta2: adaptation parameters for ADAM
+
 ## Building tool containers
 
 If you have ran the xbrain unets example, this step isn't necessary.
