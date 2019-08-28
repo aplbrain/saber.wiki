@@ -15,4 +15,4 @@ Table of Contents
      * [Xbrain](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain)
      * [Image to graphs](https://github.com/aplbrain/saber/wiki/Example-workflow:-I2G)
      * [Xbrain 2D optimization](https://github.com/aplbrain/saber/wiki/Example-Workflow:-Optimization)
-     * [Xbrain Unets Optimization](https://github.com/aplbrain/saber/wiki/Example-Workflow:-Xbrain-Unets-Optimization)
+     * [Xbrain Unets Optimization](https://github.com/aplbrain/saber/wiki/Xbrain-Unets-Optimization)
