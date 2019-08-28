@@ -1,6 +1,4 @@
-TODO: Tutorial on how to add new optimization algorithms 
-
-This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. 
+ This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. 
 
 ## Building tool containers
 
@@ -17,8 +15,8 @@ If you have ran the xbrain unets example, this step isn't necessary.
 CWL, job, and parameters files can be found in `saber/xbrain/jobs/unet_train_job/`. There is two sets of files: one that uses SGD (stochastic gradient descent) and another one that uses the ADAM optimizer for training. In this example, we will use the SGD files. 
 
 1. Enter your BOSS token in the `xbrain_unets_ex_job_sgd.yml` with access to the appropriate channels. 
-https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html
-2. Since unets training is GPU enabled, we will running a local workflow with intermediate storage to S3. S3 access requires an AWS credentials file with the appropriate permissions. 
+2. Since unets training is GPU enabled, we will running a local workflow with intermediate storage to S3. S3 access requires an AWS credentials file with the appropriate permissions. Instructions for setting up AWS can be found [here](https://docs.aws.amazon.com/sdk-for-java/v1/developer-guide/setup-credentials.html). 
+
 3. `params_sgd.yml` is configured to optimize only the number of epochs from a small to reduce time per run. Verify that the correct parameters and bounds are set for the run.
 
 
@@ -29,7 +27,7 @@ This step is like the other workflows, but it doesn't require you to run the wor
     ```
     docker exec -it conduit_docker_cwl_parser_1 /bin/bash
     ```
-2. Navigate to the xbrain example2d folder and run the conduit build command.
+2. Navigate to the xbrain unets job folder and run the conduit build command.
     
     ```
     cd saber/xbrain/jobs/unet_train_job
@@ -42,3 +40,9 @@ This step is like the other workflows, but it doesn't require you to run the wor
    This will run a workflow, collect the F1 scores of the xbrain pipeline on the image, and then resample the parameters set the in the params.yml file and run another workflow. Finally, it will save the results of all the runs, along with their parameters, to `optiout.csv`
    
    The optimization method used by default is random, but can be expanded by the user.
+
+## Adding new sampling strategies
+
+Currently, we only have random sampling in our optimization framework. Sampling strategies can be added by inheriting from the abstract class `Sampler` defined in `conduit/utils/parameterize.py`. The sampler should have a method for updating the parameters for the next run and a sampling generator. 
+
+A sampler can either create its own parameterization grid (iterable list containing the parameter space) or use the existing parameterize function that exists within `parameterize.py` 
