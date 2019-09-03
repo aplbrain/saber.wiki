@@ -59,6 +59,8 @@ This step is like the other workflows, but it doesn't require you to run the wor
    
    The optimization method used by default is random, but can be expanded by the user.
 
+4. If an iteration fails, detailed logs can be accessed in the `volumes/logs/` directory or through the airflow web app. 
+
 ## Adding new sampling strategies
 
 Currently, we only have random sampling in our optimization framework. Sampling strategies can be added by writing a class that inherits from the abstract class `Sampler` defined in `conduit/utils/parameterize.py`. The sampler should have a method for updating the parameters for the next run and a sampling generator. 
