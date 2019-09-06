@@ -43,7 +43,7 @@ This step is like the other workflows, but it doesn't require you to run the wor
 
 1. Open a bash shell in the cwl_parser container
     ```
-    docker exec -it conduit_docker_cwl_parser_1 /bin/bash
+    docker exec -it saber_cwl_parser_1 /bin/bash
     ```
 2. Navigate to the xbrain unets job folder and run the conduit build command.
     
@@ -53,7 +53,7 @@ This step is like the other workflows, but it doesn't require you to run the wor
     ```
 3. Now start the optimization with conduit optimize
    ```
-   conduit optimize xbrain_unets_train_sgd.cwl xbrain_unets_ex_job_sgd.yml params_sgd.yml --output optiout.csv --max-iterations 10 --sampling-strategy random
+   conduit optimize xbrain_unets_train_sgd.cwl xbrain_unets_ex_job_sgd.yml params_sgd.yml --output optiout.csv --max-iterations 5 --sampling-strategy random
    ```
    This will run a workflow, collect the F1 scores of the xbrain pipeline on the image, and then resample the parameters set the in the params.yml file and run another workflow. Finally, it will save the results of all the runs, along with their parameters, to `optiout.csv`
    
