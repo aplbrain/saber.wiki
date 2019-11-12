@@ -1,4 +1,4 @@
- This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. 
+ This example demonstrates how to run the optimization pipeline for the xbrain unets training job. It also describes how to add custom optimization algorithms to the conduit framework. Works in the optimization_gt branch.
 
 ## Workflow description
 This simple workflow trains a u-net classifier for segmenting X-brain data. Details on u-nets can be found here: https://arxiv.org/abs/1505.04597, and have been extensively used for classification. In this case, the network is trained to match ground truth annotations, and an f1-score is produced. This workflow searches over the available hyperparameters for this tool to find the best training accuracy.
