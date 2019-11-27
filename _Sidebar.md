@@ -12,7 +12,7 @@ Table of Contents
 * [FAQs](https://github.com/aplbrain/saber/wiki/FAQs)
 * [Data Access](https://github.com/aplbrain/saber/wiki/Data-Access)
 * Tools:
-     * [Neuroproof](https://github.com/aplbrain/saber/wiki/neuroproof)
+     * [Neuroproof](https://github.com/aplbrain/saber/wiki/Neuroproof-Tool)
 * Examples:
      * [Xbrain](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain)
      * [Image to graphs](https://github.com/aplbrain/saber/wiki/Example-workflow:-I2G)
