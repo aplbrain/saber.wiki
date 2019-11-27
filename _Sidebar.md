@@ -11,6 +11,8 @@ Table of Contents
      * [GPU support](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
 * [FAQs](https://github.com/aplbrain/saber/wiki/FAQs)
 * [Data Access](https://github.com/aplbrain/saber/wiki/Data-Access)
+* Tools:
+     * [Neuroproof](https://github.com/aplbrain/saber/wiki/neuroproof)
 * Examples:
      * [Xbrain](https://github.com/aplbrain/saber/wiki/Example-workflow:-XBrain)
      * [Image to graphs](https://github.com/aplbrain/saber/wiki/Example-workflow:-I2G)
