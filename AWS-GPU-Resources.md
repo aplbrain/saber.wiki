@@ -3,6 +3,8 @@ Supporting GPU computation with SABER (and docker more generally) requires some 
 1. Create a new EC2 Ubuntu instance with the Deep Learning AMI (Ubuntu)
 2. Connect to your instance (ssh with the user 'Ubuntu', the IP address from AWS, and the PEM certificate you generated during step 1). 
 <>3. Run the included AMI instance shell script.
+4. `sudo apt-get update && sudo apt-get upgrade`
+4. Check to see if NVIDIA drivers are present 
 4. Restart
 5. Ensure docker is installed successfully (docker image list) if not, go here: https://docs.docker.com/install/linux/docker-ce/ubuntu/. Check that the nvidia-docker command has properly installed, to enable gpu support. If not, go here: https://github.com/NVIDIA/nvidia-docker
 6. Run
