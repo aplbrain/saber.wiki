@@ -1,7 +1,7 @@
 To enable pipleline development and benchmarking, we have identified several test datasets. We host an publicly accessible Electron Microscopy Dataset (from Kasthuri et al., 2015 https://www.sciencedirect.com/science/article/pii/S0092867415008247) and an X-ray microtomography dataset (from Dyer et al., 2017 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5659258/). We also provide a link to data from the Allen Institute Reference Atlas for 2-D cell detection examples. 
 
 # Data Access for EM and X-ray dataset:
-Data can be accessed, visualized, and downloaded from our bossDB database here: https://api.bossdb.org. In the configuration yaml files for our example workflows, use the access token below. 
+Data can be accessed, visualized, and downloaded from our bossDB database here: https://api.bossdb.io. In the configuration yaml files for our example workflows, use the access token below. 
 
 General:
 - boss console login: https://api.bossdb.io/v1/mgmt/
@@ -17,7 +17,7 @@ Electron Microscopy Dataset:
 - Exp: em
 - Chans: images, I2G_Membranes_i_Pub, I2G_Neuron_Seg_Pub, I2G_Synapses_i_Pub
 - Coord: KasthuriFrame
-- link: https://api.bossdb.org/v1/mgmt/resources/Kasthuri/em
+- link: https://api.bossdb.io/v1/mgmt/resources/Kasthuri/em
 
 X-ray Microtomography Dataset:
 - Coll: XBrainGTech5
