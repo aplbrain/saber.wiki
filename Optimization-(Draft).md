@@ -36,11 +36,19 @@ returning the score `0.005116627377897277`. Notice that `{}` functions as a wild
 The command format for optimization is 
 
 ```
-conduit optimize [-h] [--output OUTPUT]
+conduit optimize [-h] [--output OUTPUT] [--retry] [--continue_on_failure]
                         cwl job parameterize
 ```
 
 This uses a similar parameterize file as the parameter sweeps. The difference here is that all input parameters are saved into an output CSV. 
+
+Optional parameters: 
+
+``` 
+--output: (default=optiout.csv) where to store final CSV file
+--retry: (default=False) flag to retry failed tasks once
+--continue_on_failure: (default=False) flag to continue DAG runs even when a task fails
+```
 
 ## Specifying a sampling method in your workflow 
 
