@@ -1,14 +1,15 @@
 Table of Contents
 * [Overview](https://github.com/aplbrain/saber/wiki/Overview)
-* [Local Setup](https://github.com/aplbrain/saber/wiki/Local-Setup)
-* Conduit:
+* Setup and Configuration:
+     * [Local Setup](https://github.com/aplbrain/saber/wiki/Local-Setup)
      * [AWS Batch Configuration](https://github.com/aplbrain/saber/wiki/AWS-Batch-Configuration)
+     * [GPU Configuration](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
+* Conduit:
      * [Running a Job](https://github.com/aplbrain/saber/wiki/Running-a-Job)
      * [Parameter Sweeps](https://github.com/aplbrain/saber/wiki/Parameter-sweeps)
      * [Optimization](https://github.com/aplbrain/saber/wiki/Optimization)
      * [S3 and Local Storage Conventions](https://github.com/aplbrain/saber/wiki/S3-and-Local-Storage-Conventions)
      * [Writing your own workflows](https://github.com/aplbrain/saber/wiki/Writing-your-own-workflows)
-     * [GPU support](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
 * [FAQs](https://github.com/aplbrain/saber/wiki/FAQs)
 * [Data Access](https://github.com/aplbrain/saber/wiki/Data-Access)
 * Tools:
