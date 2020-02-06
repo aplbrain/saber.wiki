@@ -5,6 +5,7 @@ Table of Contents
      * [AWS Batch Configuration](https://github.com/aplbrain/saber/wiki/AWS-Batch-Configuration)
      * [GPU Configuration](https://github.com/aplbrain/saber/wiki/AWS-GPU-Resources)
 * Conduit:
+     * [CLI Overview](https://github.com/aplbrain/saber/wiki/CLI-Overview)
      * [Running a Job](https://github.com/aplbrain/saber/wiki/Running-a-Job)
      * [Parameter Sweeps](https://github.com/aplbrain/saber/wiki/Parameter-sweeps)
      * [Optimization](https://github.com/aplbrain/saber/wiki/Optimization)
