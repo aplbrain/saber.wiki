@@ -30,18 +30,57 @@ If you are familiar with Python, you might recognize the score format as a forma
 `INFO lazyflow.classifiers.parallelVigraRfLazyflowClassifier: Training complete. Average OOB: 0.005116627377897277`
 
 returning the score `0.005116627377897277`. Notice that `{}` functions as a wildcard, allowing you to ignore things that don't matter (such as `INFO` and the name of the class outputting this line). `{score}` is necessary, as that is what SABER uses as the identifier. The score value must be able to be cast to a float.
+
 ## Optimizing over a set of parameters
 
 The command format for optimization is 
 
 ```
-conduit optimize [-h] [--output OUTPUT]
-                        [--sampling-strategy SAMPLING_STRATEGY]
-                        [--max-iterations MAX_ITERATIONS]
+conduit optimize [-h] [--output OUTPUT] [--retry] [--continue_on_failure]
                         cwl job parameterize
 ```
 
-This uses the same parameterize file as the parameter sweeps. The difference here is the sampling strategy. Currently we only have a random sampling strategy, and leave it up to the user to design their own.
+This uses a similar parameterize file as the parameter sweeps. The difference here is that all input parameters are saved into an output CSV. 
+
+Optional parameters: 
+
+``` 
+--output: (default=optiout.csv) where to store final CSV file
+--retry: (default=False) flag to retry failed tasks once
+--continue_on_failure: (default=False) flag to continue DAG runs even when a task fails
+```
+
+## Specifying a sampling method in your workflow 
+
+Parameter sampling strategies can be specified in the parameterize YAML file. The optimize-specific block heading `sampler` and underlying key-value `method` denote which sampling strategy to use. Additional parameters required for a particular sampler can be added as key-value pairs in the same block heading. Below is an example of this format in a parameterize file:
+
+```yaml
+# Sampling Method and Parameters 
+sampler:
+  method: batch-grid
+  batch_size: 10
+
+# Workflow parameters to search over
+x:
+  range:
+      start: 5000
+      stop: 6000
+      step: 500
+  parameters:
+      min: xmin
+      max: xmax
+  steps:
+      - boss_pull
+
+```
+Currently, we have added the following sampling-strategies:
+
+| Sampling Strategy | `method` Name | Required Parameters |
+|-------------------|---------------|---------------------|
+| Random            | `random`      | `max_iterations`    |
+| Grid Search       | `grid`        | None                |
+| Batch Grid Search | `batch-grid`  | `batch_size`        |
+
 
 ## Writing a sampler class
 
